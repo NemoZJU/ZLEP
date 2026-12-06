@@ -6,7 +6,7 @@ ZLEP estimates the shear viscosity of pure liquids and mixtures using periodic-p
 
 [Watch the complete results walkthrough](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-cyclohexane-298k-results.mp4) · [Open the MP4 on GitHub](docs/zlep-cyclohexane-298k-results.mp4)
 
-The recording shows a completed cyclohexane calculation, including NPT density, nine apparent-viscosity values with error bars, three extrapolation methods, and the streaming velocity profile. The comparison controls are shown in the ZLEP 1.4.45 development interface. The public Windows download below is v1.4.40.
+The recording shows how to find a submitted cyclohexane job by Slurm ID, refresh its progress, and follow the simulation stages. It then shows the NPT density, nine apparent-viscosity values with error bars, three extrapolation methods, and the streaming velocity profile. The comparison controls are shown in the ZLEP 1.4.45 development interface. The public Windows download below is v1.4.40.
 
 ## Quick start on Windows
 
