@@ -2,6 +2,8 @@
 
 The Windows ZIP contains the desktop runtime, the site template `zlep_site.example.json`, and the workflow files. To open the GUI and enter the ethanol example, extract the ZIP and run the EXE. To calculate viscosity, configure a compatible cluster account and complete the checks below.
 
+[Watch the v1.4.40 cluster-connection setup video](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-slurm-connection.mp4) for the site-file fields, SSH key, and environment check.
+
 ## 1. Reuse your cluster's installations
 
 On a managed cluster, start with its software catalog or `module avail`. Ask your administrator for the SSH host and port, a writable shared job directory, a Slurm partition and its installation prefix, and the MPI/GROMACS module or startup script. The v1.4.40 workflow uses `srun` with PMI-2. The selected partition and policy must also allow the workflow's allocation of four nodes, 32 total MPI ranks, and four OpenMP threads per rank.
@@ -73,3 +75,5 @@ For example, the preflight translates `/work/home/zlep-user/software/packmol-17.
 The [ethanol recording](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-1.4.40-ethanol-demo.mp4) shows where these controls are. Live third-party cluster execution has yet to be validated for this release.
 
 For a complete results example, see [cyclohexane at 298 K](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-cyclohexane-298k-results.mp4). The video replays job monitoring and the completed results in the development interface.
+
+The [water–ethanol workflow video](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-water-ethanol-workflow.mp4) illustrates mixture setup, monitoring and result diagnostics in the development interface.

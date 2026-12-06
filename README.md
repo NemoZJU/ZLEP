@@ -2,6 +2,11 @@
 
 ZLEP estimates the shear viscosity of pure liquids and mixtures using periodic-perturbation nonequilibrium molecular dynamics and extrapolation to zero driving amplitude. The Windows application takes molecular structures in SMILES, temperature, and composition, and uses a Linux Slurm cluster to run the calculations.
 
+## Video guides
+
+- [Configure a Slurm cluster connection](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-slurm-connection.mp4) (1:19). Covers the v1.4.40 site file, SSH key, Slurm partition, tool paths, and environment checks.
+- [Run and inspect a water–ethanol mixture](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-water-ethanol-workflow.mp4) (1:10). The development interface shows 50:50 mol% composition, six-amplitude monitoring, and how to read diagnostic results when the fit fails its check.
+
 ## Complete example: cyclohexane at 298 K
 
 [Watch the complete results walkthrough](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-cyclohexane-298k-results.mp4) · [Open the MP4 on GitHub](docs/zlep-cyclohexane-298k-results.mp4)
