@@ -71,3 +71,5 @@ For example, the preflight translates `/work/home/zlep-user/software/packmol-17.
 | Shared file missing or hash mismatch | Look up the path and SHA-256 in `live_sources`, and place the matching original at that exact path. |
 
 The [ethanol recording](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-1.4.40-ethanol-demo.mp4) shows where these controls are. Live third-party cluster execution has yet to be validated for this release.
+
+For a complete results example, see [cyclohexane at 298 K](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-cyclohexane-298k-results.mp4). The video replays a completed calculation in the development interface.

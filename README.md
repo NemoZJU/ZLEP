@@ -2,6 +2,12 @@
 
 ZLEP estimates the shear viscosity of pure liquids and mixtures using periodic-perturbation nonequilibrium molecular dynamics and extrapolation to zero driving amplitude. The Windows application takes molecular structures in SMILES, temperature, and composition, and uses a Linux Slurm cluster to run the calculations.
 
+## Complete example: cyclohexane at 298 K
+
+[Watch the complete results walkthrough](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-cyclohexane-298k-results.mp4) · [Open the MP4 on GitHub](docs/zlep-cyclohexane-298k-results.mp4)
+
+The recording shows a completed cyclohexane calculation, including NPT density, nine apparent-viscosity values with error bars, three extrapolation methods, and the streaming velocity profile. The comparison controls are shown in the ZLEP 1.4.45 development interface. The public Windows download below is v1.4.40.
+
 ## Quick start on Windows
 
 1. Download [ZLEP 1.4.40 for Windows x64](https://github.com/NemoZJU/ZLEP/releases/download/v1.4.40/ZLEP-1.4.40-Windows-x64.zip). The [release page](https://github.com/NemoZJU/ZLEP/releases/tag/v1.4.40) provides the SHA-256 checksum.
