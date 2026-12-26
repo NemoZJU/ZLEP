@@ -2,33 +2,34 @@
 
 ZLEP estimates the shear viscosity of pure liquids and mixtures using periodic-perturbation nonequilibrium molecular dynamics and extrapolation to zero driving amplitude. The Windows application takes molecular structures in SMILES, temperature, and composition, and uses a Linux Slurm cluster to run the calculations.
 
+[**Download ZLEP 1.4.45 for Windows x64**](https://github.com/NemoZJU/ZLEP/releases/download/v1.4.45/ZLEP-1.4.45-Windows-x64.zip) · [Release notes and SHA-256](https://github.com/NemoZJU/ZLEP/releases/tag/v1.4.45) · [Cluster installation and dependencies](docs/deployment-v1.4.45.md)
+
+## Try ZLEP without a cluster
+
+1. Extract the complete Windows ZIP into a writable folder. Keep `_internal` beside `ZLEP-1.4.45.exe` and run the EXE. The desktop runtime is included.
+2. Choose **离线结果示例** (Offline result example). Explore the archived ethanol density and the nine apparent viscosities at 298 K. The recorded five-point linear fit gives a zero-amplitude estimate of 0.812110 cP. See `examples/ethanol/SOURCES.md` in the ZIP for provenance.
+3. To start a calculation, enter `CCO` and `298` K in **配置** (Configuration). Check the ethanol structure. You can save a draft as a `.zlep` file and reopen it with **打开计算文件**. Each ordinary launch opens a new calculation.
+
+## Run a simulation
+
+Use a Linux account with SSH/SFTP and a Slurm partition. The standard ethanol route uses MPI-enabled GROMACS, Packmol, Python, LigParGen and BOSS. Gaussian RESP also requires Gaussian 16, formchk and Multiwfn. See the [installation guide](docs/deployment-v1.4.45.md) for official downloads, site mappings, permissions and checks.
+
+In **超算连接** (HPC connection), enter the site settings or import your site JSON. Select **保存站点** and **查询分区**. Use **检查并准备站点** to review the shared scripts needed for the chosen calculation. Run **检查环境**, then review the inputs and resource request before confirming **提交计算**. Record the Slurm job ID and follow the run under **监控**.
+
 ## Video guides
 
-- [Configure a Slurm cluster connection](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-slurm-connection.mp4) (1:19). Covers the v1.4.40 site file, SSH key, Slurm partition, tool paths, and environment checks.
-- [Run and inspect a water–ethanol mixture](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-water-ethanol-workflow.mp4) (1:10). The development interface shows 50:50 mol% composition, six-amplitude monitoring, and how to read diagnostic results when the fit fails its check.
+- [Set up a Slurm connection](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-slurm-connection.mp4) (1:19). Recorded with v1.4.40. In v1.4.45 the site settings are in the connection dialog.
+- [Enter ethanol and explore the desktop](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-1.4.40-ethanol-demo.mp4). This v1.4.40 example stops before submission.
+- [Monitor a cyclohexane calculation at 298 K and inspect the results](docs/zlep-cyclohexane-298k-results.mp4). The development build demonstrates additional fit comparisons and the streaming velocity profile.
+- [Set up and inspect a water–ethanol mixture](docs/zlep-water-ethanol-workflow.mp4) (1:10). A development build illustrates the 50:50 molar composition, monitoring and diagnostic results.
 
-## Complete example: cyclohexane at 298 K
+## Version and verification
 
-[Watch the complete results walkthrough](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-cyclohexane-298k-results.mp4) · [Open the MP4 on GitHub](docs/zlep-cyclohexane-298k-results.mp4)
+The v1.4.45 Windows ZIP is the tested build, preserved byte for byte. Its internal build record retains the original candidate label. The standard analysis in this download uses linear extrapolation. The additional model controls shown in development videos may differ from this release.
 
-The recording shows how to find a submitted cyclohexane job by Slurm ID, refresh its progress, and follow the simulation stages. It then shows the NPT density, nine apparent-viscosity values with error bars, three extrapolation methods, and the streaming velocity profile. The comparison controls are shown in the ZLEP 1.4.45 development interface. The public Windows download below is v1.4.40.
+Offline checks covered startup, the ethanol example, site preflight with simulated connections, and consistency between the selected charge source and generated job files. Live execution on a third-party cluster has not been verified for this build.
 
-## Quick start on Windows
-
-1. Download [ZLEP 1.4.40 for Windows x64](https://github.com/NemoZJU/ZLEP/releases/download/v1.4.40/ZLEP-1.4.40-Windows-x64.zip). The [release page](https://github.com/NemoZJU/ZLEP/releases/tag/v1.4.40) provides the SHA-256 checksum.
-2. Extract the complete ZIP to a writable folder. Open `ZLEP-1.4.40.exe` and keep `_internal` beside it. The archive bundles the desktop runtime.
-3. To try the interface before setting up a cluster, enter `CCO` in **SMILES** and `313` in **Temperature (K)**. ZLEP displays the structure of ethanol.
-4. To run this example, follow the [Linux cluster setup guide](docs/deployment-v1.4.40.md), then use **Check environment** in the connection dialog.
-
-[**Watch the ethanol quick-start recording**](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-1.4.40-ethanol-demo.mp4) · [Open the video file on GitHub](docs/zlep-1.4.40-ethanol-demo.mp4)
-
-The recording uses the v1.4.40 desktop interface with English captions. It shows local setup and the controls for connecting to a cluster, monitoring jobs, and viewing results. It uses an example hostname and stops before submitting a job.
-
-## What the cluster needs
-
-Use a Linux account with SSH/SFTP and access to a Slurm partition. On the cluster, the standard ethanol route uses MPI-enabled GROMACS, Packmol, a Python environment, and LigParGen with BOSS. Gaussian 16 and Multiwfn are needed for Gaussian RESP. The [deployment guide](docs/deployment-v1.4.40.md) has official download links, installation order, example path mappings, and preflight checks.
-
-This release was tested offline for startup, desktop configuration, and generation of site-specific job files. Live execution on a third-party cluster has yet to be validated for v1.4.40.
+For reproducibility, the [v1.4.40 release](https://github.com/NemoZJU/ZLEP/releases/tag/v1.4.40) and its [deployment guide](docs/deployment-v1.4.40.md) remain available.
 
 ## License
 
