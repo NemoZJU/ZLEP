@@ -1,5 +1,7 @@
 # Deploy ZLEP v1.4.45 on a Linux Slurm cluster
 
+Download the [English](https://github.com/NemoZJU/ZLEP/releases/download/v1.4.45/ZLEP-1.4.45-EN-Windows-x64.zip) or [Chinese](https://github.com/NemoZJU/ZLEP/releases/download/v1.4.45/ZLEP-1.4.45-Windows-x64.zip) edition. Extract each edition to its own folder. Both editions use the same desktop workspace and cluster configuration.
+
 The Windows ZIP contains the desktop runtime, the site template `zlep_site.example.json`, and the workflow files. To open the GUI and enter the ethanol example, extract the ZIP and run the EXE. To calculate viscosity, configure a compatible cluster account and complete the checks below.
 
 [Watch the v1.4.40 cluster-connection setup video](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-slurm-connection.mp4) for the site fields, SSH key and environment check. Version 1.4.45 lets you enter or import the site configuration in the desktop connection dialog.
@@ -37,10 +39,10 @@ Check that the partition appears, PMI-2 is supported, and the paths work from co
 
 ## 2. Set up the site profile and the shared scripts
 
-1. Extract the full ZIP, start `ZLEP-1.4.45.exe`, and open **超算连接**. Enter the SSH host, numeric port, username, key path, remote job directory and Slurm partition. Alternatively, use **导入站点 JSON** to import your previous site file. Store private keys outside the application directory.
+1. Extract the full ZIP, start `ZLEP-1.4.45.exe`, and open **HPC connection** (超算连接). Enter the SSH host, numeric port, username, key path, remote job directory and Slurm partition. Alternatively, use **Import site JSON** (导入站点 JSON) to import your previous site file. Store private keys outside the application directory.
 2. Set the GROMACS environment script to the absolute path of a Bash script on the cluster that loads MPI and GROMACS. Set the Gaussian environment script for Gaussian RESP. It may be left blank for CM1A.
 3. Map the paths using the bundled `zlep_site.example.json` as a starting point. Keep the template paths on the left. Change the right side to absolute paths at your site. Choose a writable directory for the first mapping. The most specific mapping takes precedence.
-4. Click **保存站点**, then **查询分区** to verify the partition on the cluster. Settings and drafts use the Windows user workspace under `%APPDATA%\ZLEP Public`. Launching ZLEP directly starts a new calculation. Open an existing `.zlep` file explicitly to resume work.
+4. Click **Save site** (保存站点), then **Check partition** (查询分区) to verify the partition on the cluster. Settings and drafts use the Windows user workspace under `%APPDATA%\ZLEP Public`. Launching ZLEP directly starts a new calculation. Open an existing `.zlep` file explicitly to resume work.
 
 Example `path_prefixes` for a site that installed the listed tools under `/apps`. Adapt the right-hand paths to your site:
 
@@ -61,17 +63,17 @@ For example, the preflight translates `/work/home/zlep-user/software/packmol-17.
 ## 3. Check the environment and run the ethanol example
 
 1. On the **Configuration (配置)** page, enter `CCO` and `298` K. Check the displayed ethanol structure. In **Defaults → Molecular parameters and charges** (默认配置 → 分子参数与电荷), select the LigParGen CM1A charge route.
-2. Open **超算连接 → 检查并准备站点**. Review each source and destination. Use **检查远端** to compare checksums, then **补齐缺项** to upload missing files after review. This installs shared workflow files only. Install the external programs listed above separately. If a remote file has a different checksum, review it with the site administrator. ZLEP leaves that file in place.
-3. Run **检查环境**. Resolve any failed checks, including missing scripts and permissions, before submission.
+2. Open **HPC connection → Prepare site** (超算连接 → 检查并准备站点). Review each source and destination. Use **Check remote files** (检查远端) to compare checksums, then **Upload missing files** (补齐缺项) to upload missing files after review. This installs shared workflow files only. Install the external programs listed above separately. If a remote file has a different checksum, review it with the site administrator. ZLEP leaves that file in place.
+3. Run **Check environment** (检查环境). Resolve any failed checks, including missing scripts and permissions, before submission.
 4. Select **Submit calculation (提交计算)**, review the generated settings and cluster allocation, and confirm. When a job number appears, open **Monitor (监控)**. After the analysis completes, use **Results (结果)** to view the outputs.
 
 | If a check fails | First place to look |
 | --- | --- |
-| Site profile not found | Open **超算连接**, enter or import the settings, and click **保存站点**. |
+| Site profile not found | Open **HPC connection** (超算连接), enter or import the settings, and click **Save site** (保存站点). |
 | Connection does not match the profile | Check the active site, host, port, SSH key and username, then save the changes. |
 | Packmol or LigParGen missing | Match the full expected executable path to the installed path, then test permissions from the cluster account. |
 | GROMACS or MPI missing | Check the environment script in a non-interactive Bash shell and confirm the Slurm MPI configuration with the site administrator. |
-| Shared file missing or hash mismatch | Review the source, target and checksum with **检查并准备站点**. Resolve conflicting files before continuing. |
+| Shared file missing or hash mismatch | Review the source, target and checksum with **Prepare site** (检查并准备站点). Resolve conflicting files before continuing. |
 
 The [ethanol recording](https://raw.githubusercontent.com/NemoZJU/ZLEP/main/docs/zlep-1.4.40-ethanol-demo.mp4) shows the v1.4.40 interface. The site setup steps above apply to v1.4.45. Live third-party cluster execution has yet to be validated for this release.
 
